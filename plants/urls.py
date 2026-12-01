@@ -25,4 +25,5 @@ urlpatterns = [
         views.delete_plant,
         name="delete"
     ),
+    path("countries/<int:country_id>/", views.country_detail, name="country_detail"),
 ]

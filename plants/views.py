@@ -2,13 +2,14 @@
 from django.db.models import Q
 from django.shortcuts import render, get_object_or_404, redirect
 
-from .models import Plant
+from .models import Plant, Country
 from .forms import PlantForm, CommentForm
 
 
 def all_plants(request):
     category = request.GET.get("category", "")
     is_edible = request.GET.get("is_edible", "")
+    country = request.GET.get("country", "")
 
     plants = Plant.objects.all()
 
@@ -22,6 +23,11 @@ def all_plants(request):
     else:
         is_edible = ""
 
+    if country.isdigit():
+        plants = plants.filter(countries__id=int(country))
+    else:
+        country = ""
+
     plants = plants.order_by("-created_at", "-id")
 
     context = {
@@ -29,6 +35,8 @@ def all_plants(request):
         "categories": Plant.Category.choices,
         "selected_category": category,
         "selected_edible": is_edible,
+        "countries": Country.objects.order_by("name"),
+        "selected_country": country,
     }
 
     return render(request, "plants/all_plants.html", context)
@@ -130,3 +138,15 @@ def delete_plant(request, plant_id):
         "plants/delete_plant.html",
         {"plant": plant}
     )
+
+def country_detail(request, country_id):
+    country = get_object_or_404(Country, id=country_id)
+
+    plants = country.plants.order_by("-created_at", "-id")
+
+    context = {
+        "country": country,
+        "plants": plants,
+    }
+
+    return render(request, "plants/country_detail.html", context)

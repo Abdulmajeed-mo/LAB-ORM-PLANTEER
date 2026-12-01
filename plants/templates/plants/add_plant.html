@@ -78,6 +78,24 @@
         {{ form.is_edible.errors }}
     </div>
 
+<div class="form-group">
+    <label>Native Countries</label>
+
+    <details class="countries-dropdown">
+        <summary>
+            <i class="bi bi-globe-americas" aria-hidden="true"></i>
+            <span>Select native countries</span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
+
+        <div class="countries-dropdown-content">
+            {{ form.countries }}
+        </div>
+    </details>
+
+    {{ form.countries.errors }}
+</div>
+
     <div class="form-actions">
         <button type="submit" class="primary-button">
             Add Plant

@@ -40,6 +40,22 @@
         </select>
     </div>
 
+    <div class="filter-group">
+        <label for="country">Native Country</label>
+        <select name="country" id="country">
+            <option value="">All Countries</option>
+
+            {% for country in countries %}
+                <option
+                    value="{{ country.id }}"
+                    {% if selected_country == country.id|stringformat:"s" %}selected{% endif %}
+                >
+                    {{ country.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
     <button type="submit" class="primary-button">Apply Filters</button>
     <a href="{% url 'plants:all' %}" class="reset-link">Reset</a>
 </form>

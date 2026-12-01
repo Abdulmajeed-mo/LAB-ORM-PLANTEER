@@ -1187,3 +1187,121 @@ h3 {
         transition: none;
     }
 }
+
+
+.countries-dropdown {
+    border: 1px solid #a7bea1;
+    border-radius: 12px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.countries-dropdown summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    color: #234b38;
+    cursor: pointer;
+    list-style: none;
+}
+
+.countries-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.countries-dropdown summary span {
+    flex: 1;
+}
+
+.countries-dropdown summary .bi-chevron-down {
+    transition: transform 0.3s ease;
+}
+
+.countries-dropdown[open] summary .bi-chevron-down {
+    transform: rotate(180deg);
+}
+
+.countries-dropdown-content {
+    padding: 16px;
+    border-top: 1px solid #dce7d2;
+    background: #f8faf6;
+}
+
+.countries-dropdown-content > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.countries-dropdown-content label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.countries-dropdown-content input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #234b38;
+}
+
+@media (max-width: 550px) {
+    .countries-dropdown-content > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+.country-flag {
+    width: 46px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 5px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+
+.native-countries {
+    margin: 30px 0;
+}
+
+.native-countries h3 {
+    margin-bottom: 15px;
+    color: #234b38;
+}
+
+.native-countries-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.native-country-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border: 1px solid #dce7d2;
+    border-radius: 10px;
+    background: #f8faf6;
+    color: #234b38;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.native-country-link img {
+    width: 26px;
+    height: 19px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.native-country-link:hover {
+    background: #e2eedc;
+    transform: translateY(-3px);
+}

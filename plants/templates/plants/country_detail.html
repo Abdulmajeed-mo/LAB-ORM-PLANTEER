@@ -1,0 +1,44 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}{{ country.name }} | Planteer{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">NATIVE PLANTS BY COUNTRY</span>
+
+    <h1>
+        {% if country.flag %}
+            <img
+                src="{{ country.flag.url }}"
+                alt="{{ country.name }} flag"
+                class="country-flag"
+            >
+        {% endif %}
+        {{ country.name }}
+    </h1>
+
+    <p>Discover plants native to {{ country.name }}.</p>
+</section>
+
+<div class="section-heading">
+    <h2>Native Plants</h2>
+    <span class="results-count">{{ plants|length }} plants found</span>
+</div>
+
+<div class="plants-grid">
+    {% for plant in plants %}
+        {% include "plants/plant_card.html" with plant=plant %}
+    {% empty %}
+        <p class="empty-message">
+            No native plants have been added for this country yet.
+        </p>
+    {% endfor %}
+</div>
+
+<div class="form-actions">
+    <a href="{% url 'plants:all' %}" class="reset-link">
+        Back to All Plants
+    </a>
+</div>
+{% endblock %}
